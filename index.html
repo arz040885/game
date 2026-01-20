@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Поиграем? 😏 - Жизненная игра про свидания, секс и отношения</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #2b2b45 0, #060611 50%, #020206 100%);
+      color: #f5f5ff;
+    }
+    a { color: #7fd0ff; }
+
+    header {
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(127,208,255,0.15), rgba(255,255,255,0.02));
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    header small {
+      font-size: 12px;
+      opacity: 0.8;
+      display: block;
+    }
+    #playerNameDisplay {
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 64px);
+    }
+
+    nav {
+      width: 260px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      padding: 16px 8px 24px;
+      background: radial-gradient(circle at top left,#1a1a30,#060612);
+    }
+    nav h3 {
+      margin: 4px 12px 12px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.6;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 14px;
+      margin: 2px 6px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.05s;
+    }
+    .nav-btn span {
+      font-size: 16px;
+    }
+    .nav-btn.active {
+      background: linear-gradient(90deg,#7f5dff,#ff4db8);
+      box-shadow: 0 0 12px rgba(127,93,255,0.4);
+      transform: translateY(-1px);
+    }
+    .nav-btn:not(.active):hover {
+      background: rgba(255,255,255,0.04);
+    }
+
+    main {
+      flex: 1;
+      padding: 18px 22px 32px;
+      overflow-y: auto;
+    }
+
+    section {
+      display: none;
+    }
+    section.active {
+      display: block;
+    }
+
+    .card {
+      background: radial-gradient(circle at top, rgba(255,255,255,0.05), rgba(0,0,0,0.7));
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 {
+      margin-top: 0;
+      font-size: 16px;
+    }
+    .card small {
+      opacity: 0.8;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    label {
+      font-size: 13px;
+      opacity: 0.9;
+      display: block;
+      margin-bottom: 4px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(2,2,8,0.9);
+      color: #f5f5ff;
+      font-size: 13px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid rgba(127,208,255,0.7);
+      outline-offset: 0;
+    }
+
+    .inline-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg,#7f5dff,#ff4db8);
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .btn.secondary {
+      background: rgba(255,255,255,0.06);
+      box-shadow: none;
+    }
+    .btn.danger {
+      background: linear-gradient(90deg,#ff4b4b,#ff924b);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      font-size: 11px;
+      margin: 2px;
+    }
+    .badge.earned {
+      background: linear-gradient(90deg,#7f5dff,#ff4db8);
+      box-shadow: 0 0 12px rgba(127,93,255,0.6);
+    }
+
+    .kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .kpi {
+      flex: 1;
+      min-width: 150px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px;
+    }
+    .kpi strong {
+      font-size: 16px;
+    }
+
+    .avatar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      border: 2px solid rgba(127,208,255,0.7);
+      background: radial-gradient(circle,#31315a,#05050a);
+      object-fit: cover;
+    }
+
+    .levels-table,
+    .badges-table,
+    .records-table,
+    .girls-table,
+    .places-table,
+    .routes-table,
+    .self-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .levels-table th,
+    .levels-table td,
+    .badges-table th,
+    .badges-table td,
+    .records-table th,
+    .records-table td,
+    .girls-table th,
+    .girls-table td,
+    .places-table th,
+    .places-table td,
+    .routes-table th,
+    .routes-table td,
+    .self-table th,
+    .self-table td {
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .levels-table th,
+    .badges-table th,
+    .records-table th,
+    .girls-table th,
+    .places-table th,
+    .routes-table th,
+    .self-table th {
+      background: rgba(255,255,255,0.04);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      background: rgba(255,255,255,0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    .pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      font-size: 11px;
+      display: inline-block;
+    }
+
+    .hint {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    .warning {
+      font-size: 12px;
+      color: #ff7b7b;
+    }
+
+    .danger-text {
+      color: #ff6464;
+      font-weight: 600;
+    }
+
+    .success-text {
+      color: #6dffb8;
+    }
+
+    .chart {
+      width: 100%;
+      height: 200px;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.05), rgba(0,0,0,0.8));
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-top: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .chart canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pill-red {
+      background: rgba(255, 0, 76, 0.18);
+      border: 1px solid rgba(255, 94, 94, 0.7);
+      color: #ffe4e4;
+    }
+
+    .progress-outer {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .progress-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg,#7f5dff,#ff4db8);
+      transition: width 0.3s ease-out;
+    }
+
+    .new-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4dff88;
+      box-shadow: 0 0 6px rgba(77,255,136,0.9);
+      display: inline-block;
+    }
+
+    .friend-card {
+      background: rgba(0,0,0,0.5);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; }
+      nav { width: 100%; display: flex; overflow-x: auto; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      nav h3 { display: none; }
+      .nav-btn { flex: 1 0 auto; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Поиграем? 😏</h1>
+    <small>Жизненная игра про свидания, секс и отношения</small>
+  </div>
+  <div class="avatar-wrap">
+    <img id="avatarImg" class="avatar" alt="Аватар героя">
+    <div>
+      <div id="playerNameDisplay"><span id="playerNameLabel">Рамиль</span></div>
+      <div style="font-size:12px;opacity:0.8;margin-top:4px;">
+        Уровень: <span id="levelNameLabel">Застенчивый наблюдатель</span> • СА: <span id="saTotalLabel">0</span> • Стрик 🔥 <span id="streakLabel">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav>
+    <h3>Навигация</h3>
+    <button class="nav-btn active" data-tab="dashboard"><span>📊</span> Дашборд</button>
+    <button class="nav-btn" data-tab="today"><span>📝</span> Сегодня</button>
+    <button class="nav-btn" data-tab="cards"><span>🎴</span> Карточки</button>
+    <button class="nav-btn" data-tab="mission"><span>🎯</span> Миссия и цели</button>
+    <button class="nav-btn" data-tab="girls"><span>💃</span> Знакомства</button>
+    <button class="nav-btn" data-tab="routes"><span>🗺️</span> Маршруты</button>
+    <button class="nav-btn" data-tab="places"><span>📍</span> Места</button>
+    <button class="nav-btn" data-tab="badges"><span>🏅</span> Бейджи</button>
+    <button class="nav-btn" data-tab="records"><span>🔥</span> Рекорды</button>
+    <button class="nav-btn" data-tab="self"><span>💪</span> Прокачка себя</button>
+    <button class="nav-btn" data-tab="calendar"><span>📅</span> Календарь</button>
+    <button class="nav-btn" data-tab="settings"><span>⚙️</span> Настройки</button>
+    <button class="nav-btn" data-tab="rules"><span>📘</span> Правила</button>
+    <button class="nav-btn" data-tab="social"><span>👥</span> Личный кабинет</button>
+  </nav>
+
+  <main>
+    <!-- Дашборд -->
+    <section id="dashboard" class="active">
+      <div class="card">
+        <h2>Обзор прогресса</h2>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div>Сила Альфы (СА) всего</div>
+            <strong id="kpiSaTotal">0</strong>
+          </div>
+          <div class="kpi">
+            <div>Текущий уровень</div>
+            <strong id="kpiLevelName">Застенчивый наблюдатель</strong>
+            <div class="hint">До следующего уровня: <span id="kpiToNextLevel">0</span> СА</div>
+          </div>
+          <div class="kpi">
+            <div>Текущий стрик 🔥</div>
+            <strong id="kpiStreak">0</strong>
+            <div class="hint">Серия активных дней без пропусков</div>
+          </div>
+          <div class="kpi">
+            <div>Телефонов девушек за все время</div>
+            <strong id="kpiContactsTotal">0</strong>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label>Прогресс текущего уровня</label>
+          <div class="progress-outer">
+            <div class="progress-inner" id="levelProgressBar"></div>
+          </div>
+          <div class="hint">
+            Показывает, насколько ты продвинулся от текущего уровня до следующего по Силе Альфы.
+          </div>
+        </div>
+      </div>
+
+      <div class="card two-cols">
+        <div>
+          <h3>СА по дням</h3>
+          <small>Простая диаграмма роста Силы Альфы по дням</small>
+          <div class="chart">
+            <canvas id="saChart"></canvas>
+          </div>
+        </div>
+        <div>
+          <h3>Подходы к девушкам и другим</h3>
+          <small>Сравнение активности</small>
+          <div class="chart">
+            <canvas id="approachesChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сегодня -->
+    <section id="today">
+      <div class="card">
+        <div class="flex-between">
+          <h2>Сегодняшний день</h2>
+          <div>
+            <button class="btn secondary" id="btnTodayDate">Сегодня</button>
+            <button class="btn secondary" id="btnYesterdayDate">За вчера</button>
+          </div>
+        </div>
+
+        <div class="inline-inputs">
+          <div>
+            <label for="todayDate">Дата</label>
+            <input type="date" id="todayDate">
+          </div>
+          <div>
+            <label for="todayChapter">Глава</label>
+            <select id="todayChapter">
+              <option value="1">Глава 1: Социальный старт</option>
+              <option value="2">Глава 2: Свидания</option>
+              <option value="3">Глава 3: Интим и близость</option>
+              <option value="4">Глава 4: Выбор отношений</option>
+            </select>
+          </div>
+          <div>
+            <label>Стратегия на период</label>
+            <select id="todayStrategySelect"></select>
+            <input type="text" id="todayStrategyCustom" placeholder="Если выбрал «Своя стратегия» - напиши сюда" style="margin-top:4px;">
+            <div class="hint">Список стратегий редактируется во вкладке «Настройки».</div>
+          </div>
+          <div>
+            <label for="todayDatesCount">Свиданий за день</label>
+            <input type="number" id="todayDatesCount" min="0" step="1" value="0">
+          </div>
+        </div>
+
+        <div class="inline-inputs">
+          <div>
+            <label for="todayApproachesGirls">Подходы/общение с девушками (СА+1 за каждый)</label>
+            <input type="number" id="todayApproachesGirls" min="0" step="1" value="0">
+          </div>
+          <div>
+            <label for="todayContactsGirls">Контактов девушек (телефон/тг) (СА+2 за каждый)</label>
+            <input type="number" id="todayContactsGirls" min="0" step="1" value="0">
+          </div>
+          <div>
+            <label for="todayApproachesOthers">Подходы/общение с другими или любое преодоление себя (СА+0.5)</label>
+            <input type="number" id="todayApproachesOthers" min="0" step="1" value="0">
+          </div>
+          <div>
+            <label for="todayDateStage">Этап свидания</label>
+            <select id="todayDateStage">
+              <option value="none">Нет ключевого свидания</option>
+              <option value="1">1-е свидание (СА+3)</option>
+              <option value="2">2-е свидание (СА+5)</option>
+              <option value="3">3-е свидание (СА+7)</option>
+              <option value="sex">Секс (СА+30)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inline-inputs">
+          <div>
+            <label for="todayLuckyCard">Карточка удачи (если была)</label>
+            <input type="text" id="todayLuckyCard" readonly>
+            <div class="hint">Нажми «Тянуть карточку удачи», чтобы получить случайное задание</div>
+          </div>
+          <div>
+            <label for="todaySaDay">Сила Альфы за день (СА)</label>
+            <input type="number" id="todaySaDay" step="0.5" value="0" readonly>
+            <div class="hint">СА считается автоматически по формуле из полей выше и карточкам удачи</div>
+          </div>
+          <div>
+            <label for="todayShare">Поделился с другом/наставником (СА за факт шеринга)</label>
+            <select id="todayShare">
+              <option value="no">Нет</option>
+              <option value="yes">Да</option>
+            </select>
+            <div class="hint">Базовое значение за шёринг задается в Настройках (по умолчанию 3 СА)</div>
+          </div>
+          <div>
+            <label for="todayPenalty">Штраф СА (например, за мастурбацию)</label>
+            <input type="number" id="todayPenalty" step="0.5" value="0">
+            <div class="hint">Введи, сколько СА снять за анти-действия (вводить положительное число).</div>
+          </div>
+        </div>
+
+        <div class="inline-inputs">
+          <div>
+            <label for="todayBestMoment">Лучший момент дня (СП+2)</label>
+            <textarea id="todayBestMoment" placeholder="Что было самым кайфовым за день?"></textarea>
+          </div>
+          <div>
+            <label for="todayMood">Настроение/состояние (СП+1)</label>
+            <textarea id="todayMood" placeholder="Как ты себя чувствовал?"></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <button class="btn" id="btnDrawCard">🎴 Тянуть карточку удачи</button>
+          <button class="btn" id="btnSaveDay">✅ Сохранить день</button>
+          <span id="saveDayMessage" class="hint"></span>
+        </div>
+
+        <p class="warning" style="margin-top:10px;">
+          <span class="danger-text">Внимание:</span> если сегодня ты ничего не сделаешь и не наберешь СА, твой стрик 🔥 обнулится.
+        </p>
+      </div>
+    </section>
+
+    <!-- Карточки удачи -->
+    <section id="cards">
+      <div class="card">
+        <h2>Карточки удачи</h2>
+        <p>
+          Карточки удачи - это маленькие квесты, которые помогают набрать Силу Альфы и сделать игру живой.
+          Благодаря им ты можешь увеличить свою Силу Альфы 💪;)
+        </p>
+        <p>
+          Категории: <span class="tag">СОЦ</span> социальные •
+          <span class="tag">СВИД</span> свидания •
+          <span class="tag">ИНТ</span> интим •
+          <span class="tag">РАЗБ</span> разборы •
+          <span class="tag">ЮМОР</span> юмор •
+          <span class="tag">СВОИ</span> свой вариант
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Настройка карточек</h3>
+        <p>Ниже - часть стартовой колоды. Ты можешь дополнять ее своими карточками.</p>
+        <table class="girls-table" id="cardsTable">
+          <thead>
+          <tr>
+            <th>ID</th>
+            <th>Категория</th>
+            <th>Текст карточки</th>
+            <th>Рекомендуемая СА</th>
+          </tr>
+          </thead>
+          <tbody id="cardsTableBody">
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:14px;">Добавить свою карточку</h3>
+        <div class="inline-inputs">
+          <div>
+            <label for="customCardCategory">Категория</label>
+            <select id="customCardCategory">
+              <option value="СОЦ">СОЦ</option>
+              <option value="СВИД">СВИД</option>
+              <option value="ИНТ">ИНТ</option>
+              <option value="РАЗБ">РАЗБ</option>
+              <option value="ЮМОР">ЮМОР</option>
+              <option value="СВОИ">СВОИ</option>
+            </select>
+          </div>
+          <div>
+            <label for="customCardSa">Рекомендованная СА</label>
+            <input type="number" id="customCardSa" step="0.5" value="1">
+          </div>
+        </div>
+        <label for="customCardText">Текст карточки</label>
+        <textarea id="customCardText" placeholder="Например: спроси у трех людей дорогу до Макдональдса"></textarea>
+        <button class="btn" id="btnAddCustomCard" style="margin-top:6px;">➕ Добавить карточку</button>
+      </div>
+    </section>
+
+    <!-- Миссия и цели -->
+    <section id="mission">
+      <div class="card">
+        <h2>Миссия игры</h2>
+        <p>
+          Миссию можно редактировать под себя. Это твой личный «сюжет» - зачем вообще все это.
+        </p>
+        <label>Текущая миссия (редактируемая)</label>
+        <textarea id="missionText" rows="6"></textarea>
+        <div class="hint">
+          Пример под тебя (можешь переписать):<br>
+          «Я системно прокачиваю свою сексуальную и романтическую жизнь, чтобы честно и осознанно понять,
+          какие отношения и какая женщина подходят мне для семьи - и перейти от этапа «много разных»
+          к этапу осознанного выбора сильной партнерши».
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Главы (сюжетные этапы)</h3>
+        <p>Названия миссий/глав можно менять в Настройках. От главы зависит, какие карточки могут выпадать.</p>
+        <ul style="font-size:13px; line-height:1.5;">
+          <li><b>Глава 1: Социальный старт</b> - только СОЦ / ЮМОР / СВОИ, без интима. Разогрев и легкость.</li>
+          <li><b>Глава 2: Свидания</b> - добавляются СВИД-карточки, больше фокуса на живые встречи.</li>
+          <li><b>Глава 3: Интим и близость</b> - подключаются ИНТ, работа с честностью и форматами.</li>
+          <li><b>Глава 4: Выбор отношений</b> - фокус на осознанный выбор и долгосрочные сценарии.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Цели (SMART)</h3>
+        <p>Разложи свои цели по горизонту.</p>
+
+        <h4>Долгосрочные цели (1–3 года)</h4>
+        <textarea id="goalLong" placeholder="Пример: к 15.11.2026 - осознанно перейти к выбору одной партнерши для семьи..."></textarea>
+
+        <h4>Среднесрочные цели (3–12 месяцев)</h4>
+        <textarea id="goalMid" placeholder="Пример: за ближайшие 6 месяцев - стабильно 5+ подходов в неделю, 6 свиданий в месяц..."></textarea>
+
+        <h4>Краткосрочные цели (1–4 недели)</h4>
+        <textarea id="goalShort" placeholder="Пример: на этой неделе - сделать 10 социальных подходов и провести 1 свидание..."></textarea>
+
+        <p class="hint">
+          Делай цели конкретными: что, когда, сколько, с какими критериями успеха.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Список конкретных целей «Хочу» и «Надо»</h3>
+        <div class="inline-inputs">
+          <div>
+            <label for="desireType">Тип</label>
+            <select id="desireType">
+              <option value="хочу">ХОЧУ</option>
+              <option value="надо">НАДО</option>
+            </select>
+          </div>
+          <div>
+            <label for="desireText">Цель</label>
+            <input type="text" id="desireText" placeholder="Например: познакомиться с девушкой ростом 180+">
+          </div>
+        </div>
+        <button class="btn" id="btnAddDesire">➕ Добавить цель</button>
+        <p class="hint">Примеры: «заняться сексом с девушкой, которая садится на шпагат», «сходить на спидейтинг» и т.п.</p>
+
+        <table class="self-table" id="desiresTable">
+          <thead>
+          <tr>
+            <th>Тип</th>
+            <th>Цель</th>
+            <th>Статус</th>
+          </tr>
+          </thead>
+          <tbody id="desiresTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Знакомства -->
+    <section id="girls">
+      <div class="card">
+        <h2>Знакомства и партнерши</h2>
+        <p>Здесь ты можешь сохранить информацию о девушках, чтобы через время вспомнить - кто есть кто, что понравилось и какие выводы.</p>
+
+        <h3>Добавить знакомство</h3>
+        <div class="inline-inputs">
+          <div>
+            <label for="girlName">Имя</label>
+            <input type="text" id="girlName" placeholder="Имя девушки">
+          </div>
+          <div>
+            <label for="girlContact">Телефон / Telegram</label>
+            <input type="text" id="girlContact" placeholder="@ник или номер">
+          </div>
+          <div>
+            <label for="girlStage">Этап свидания</label>
+            <select id="girlStage">
+              <option value="нет">Пока нет свидания</option>
+              <option value="1">1-е свидание</option>
+              <option value="2">2-е свидание</option>
+              <option value="3">3-е свидание</option>
+              <option value="sex">Секс</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inline-inputs">
+          <div>
+            <label for="girlOuter">Оценка внешности 1–10</label>
+            <input type="number" id="girlOuter" min="1" max="10">
+          </div>
+          <div>
+            <label for="girlInner">Оценка внутреннего мира 1–10</label>
+            <input type="number" id="girlInner" min="1" max="10">
+          </div>
+          <div>
+            <label for="girlPzCount">ПЗ (признаки заинтересованности), сколько штук</label>
+            <input type="number" id="girlPzCount" min="0" step="1">
+            <div class="hint">
+              Примеры ПЗ: смотрит на тебя, ржет над шутками, демонстрирует себя (запястья, волосы, бедро),
+              делает комплименты, интересуется твоими эмоциями, трогает или провоцирует прикосновения.
+            </div>
+          </div>
+        </div>
+
+        <div class="inline-inputs">
+          <div>
+            <label for="girlPhoto">Фото (аватар)</label>
+            <input type="file" id="girlPhoto" accept="image/*">
+          </div>
+          <div>
+            <label for="girlWhereMet">Где познакомились</label>
+            <input type="text" id="girlWhereMet" placeholder="Улица, клуб, тиндэр, мероприятие и т.п.">
+          </div>
+          <div>
+            <label for="girlLocation">Где живет</label>
+            <input type="text" id="girlLocation" placeholder="Район/город, примерное описание">
+          </div>
+        </div>
+
+        <div class="inline-inputs">
+          <div>
+            <label for="girlSchedule">График работы</label>
+            <input type="text" id="girlSchedule" placeholder="Например: 5/2, смены, фриланс...">
+          </div>
+          <div>
+            <label for="girlLivesWith">С кем живет</label>
+            <input type="text" id="girlLivesWith" placeholder="Одна, с подругой, с родителями...">
+          </div>
+        </div>
+
+        <label for="girlValues">Ценности и убеждения</label>
+        <textarea id="girlValues" placeholder="Что для нее важно, как она смотрит на отношения, семью и т.д."></textarea>
+
+        <label for="girlHobby">Хобби и кем работает</label>
+        <textarea id="girlHobby" placeholder="Чем занимается, какие активности любит"></textarea>
+
+        <label for="girlFamily">Семья</label>
+        <textarea id="girlFamily" placeholder="Есть ли братья/сестры, отношения с родителями, хочет ли детей..."></textarea>
+
+        <label for="girlNotes">Заметки</label>
+        <textarea id="girlNotes" placeholder="Что понравилось, особенности, на что обратить внимание в будущем"></textarea>
+
+        <button class="btn" id="btnAddGirl" style="margin-top:6px;">➕ Сохранить знакомство</button>
+      </div>
+
+      <div class="card">
+        <h3>Список знакомств</h3>
+
+        <h3>Фильтр по знакомствам</h3>
+        <div class="inline-inputs">
+          <div>
+            <label for="girlsFilterStage">Этап</label>
+            <select id="girlsFilterStage">
+              <option value="all">Все</option>
+              <option value="нет">Пока нет свидания</option>
+              <option value="1">1-е свидание</option>
+              <option value="2">2-е свидание</option>
+              <option value="3">3-е свидание</option>
+              <option value="sex">Секс</option>
+            </select>
+          </div>
+          <div>
+            <label for="girlsFilterOuterMin">Мин. внешность (от)</label>
+            <input type="number" id="girlsFilterOuterMin" min="1" max="10" placeholder="например 7">
+          </div>
+          <div>
+            <label for="girlsFilterInnerMin">Мин. внутренний мир (от)</label>
+            <input type="number" id="girlsFilterInnerMin" min="1" max="10" placeholder="например 7">
+          </div>
+          <div>
+            <label for="girlsFilterName">Поиск по имени/контакту</label>
+            <input type="text" id="girlsFilterName" placeholder="имя или @ник">
+          </div>
+        </div>
+
+        <table class="girls-table" id="girlsTable">
+          <thead>
+          <tr>
+            <th>Фото</th>
+            <th>Имя</th>
+            <th>Контакт</th>
+            <th>Этап</th>
+            <th>Внешн.</th>
+            <th>Внутр.</th>
+            <th>ПЗ</th>
+            <th>Кратко</th>
+          </tr>
+          </thead>
+          <tbody id="girlsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Маршруты -->
+    <section id="routes">
+      <div class="card">
+        <h2>Маршруты свиданий и сценарии</h2>
+        <p>
+          Здесь ты можешь планировать маршруты: где встретиться, куда пойти дальше, какие триггеры и темы
+          закинуть на каждом этапе. Для разных контекстов: клуб, улица, Тиндер, свидание и т.д.
+        </p>
+
+        <h3>Создать маршрут</h3>
+        <div class="inline-inputs">
+          <div>
+            <label for="routeName">Название маршрута</label>
+            <input type="text" id="routeName" placeholder="Напр: Свидание: метро → кафе → прогулка">
+          </div>
+          <div>
+            <label for="routeContext">Контекст</label>
+            <select id="routeContext">
+              <option value="улица">Знакомство на улице</option>
+              <option value="клуб">Знакомство в клубе</option>
+              <option value="свидание">Оффлайн-свидание</option>
+              <option value="онлайн">Онлайн-знакомство</option>
+              <option value="работа">Знакомство на работе/мероприятии</option>
+              <option value="другое">Другое</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="routeSteps">Шаги маршрута (описание)</label>
+        <textarea id="routeSteps" placeholder="Пример:
+1) Встречаемся у метро - легкий смолток, шутка про неожиданное знакомство, счет ПЗ.
+2) Идем в кафе X - разговор про путешествия, ценности, историю переезда в Москву.
+3) Идем гулять в парк Y - подключаю легкую кинестетику (рука, объятия), еще триггеры.
+4) Опция: перейти в бар / танцы / к тебе/к ней - какие темы и формулировки использовать."></textarea>
+
+        <p class="hint">
+          Подсказка: в описании шагов можешь ссылаться на места из вкладки «Места» - по имени.
+        </p>
+
+        <button class="btn" id="btnAddRoute" style="margin-top:6px;">➕ Сохранить маршрут</button>
+      </div>
+
+      <div class="card">
+        <h3>Сохраненные маршруты</h3>
+        <table class="routes-table">
+          <thead>
+          <tr>
+            <th>Название</th>
+            <th>Контекст</th>
+            <th>Описание / шаги</th>
+          </tr>
+          </thead>
+          <tbody id="routesTableBody"></tbody>
+        </table>
+        <p class="hint">Маршруты можно использовать как шаблоны под разные сценарии знакомств и свиданий.</p>
+      </div>
+    </section>
+
+    <!-- Места -->
+    <section id="places">
+      <div class="card">
+        <h2>Места для свиданий</h2>
+        <p>Твой личный справочник мест: кафе, бар, парк, ТЦ, клуб и т.д.</p>
+
+        <h3>Добавить место</h3>
+        <div class="inline-inputs">
+          <div>
+            <label for="placeName">Название</label>
+            <input type="text" id="placeName" placeholder="Напр: Кафе «Душевное»">
+          </div>
+          <div>
+            <label for="placeType">Тип</label>
+            <select id="placeType">
+              <option value="кафе">Кафе</option>
+              <option value="ресторан">Ресторан</option>
+              <option value="бар">Бар</option>
+              <option value="парк">Парк/набережная</option>
+              <option value="клуб">Клуб</option>
+              <option value="тц">ТЦ</option>
+              <option value="другое">Другое</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inline-inputs">
+          <div>
+            <label for="placeAddress">Адрес / район</label>
+            <input type="text" id="placeAddress" placeholder="Адрес или ориентиры">
+          </div>
+          <div>
+            <label for="placeVibe">Атмосфера</label>
+            <input type="text" id="placeVibe" placeholder="Уютно, шумно, романтично, вид на город...">
+          </div>
+        </div>
+
+        <label for="placeNotes">Заметки</label>
+        <textarea id="placeNotes" placeholder="Когда лучше приходить, какие фишки, какие блюда/напитки..."></textarea>
+
+        <button class="btn" id="btnAddPlace" style="margin-top:6px;">➕ Добавить место</button>
+      </div>
+
+      <div class="card">
+        <h3>Справочник мест</h3>
+        <table class="places-table">
+          <thead>
+          <tr>
+            <th>Название</th>
+            <th>Тип</th>
+            <th>Адрес/район</th>
+            <th>Атмосфера</th>
+            <th>Заметки</th>
+          </tr>
+          </thead>
+          <tbody id="placesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Бейджи -->
+    <section id="badges">
+      <div class="card">
+        <h2>Бейджи и достижения</h2>
+        <p>
+          Часть бейджей выдается автоматически, часть - ты можешь добавлять сам.
+          Новые полученные бейджи подсвечиваются зеленой точкой - как непрочитанные сообщения.
+          При клике по бейджу точка исчезает.
+        </p>
+
+        <table class="badges-table" id="badgesTable">
+          <thead>
+          <tr>
+            <th>Иконка</th>
+            <th>Название</th>
+            <th>Условие</th>
+            <th>Статус</th>
+          </tr>
+          </thead>
+          <tbody id="badgesTableBody">
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:16px;">Добавить свой бейдж</h3>
+        <div class="inline-inputs">
+          <div>
+            <label for="customBadgeIcon">Иконка</label>
+            <input type="text" id="customBadgeIcon" placeholder="Напр. 🏆">
+          </div>
+          <div>
+            <label for="customBadgeName">Название</label>
+            <input type="text" id="customBadgeName" placeholder="Напр. Гуру свиданий">
+          </div>
+        </div>
+        <label for="customBadgeCondition">Условие получения</label>
+        <textarea id="customBadgeCondition" placeholder="Например: 30 свиданий за 3 месяца"></textarea>
+        <button class="btn" id="btnAddBadge" style="margin-top:6px;">➕ Добавить бейдж</button>
+      </div>
+    </section>
+
+    <!-- Рекорды -->
+    <section id="records">
+      <div class="card">
+        <h2>Рекорды</h2>
+        <p>При каждом новом рекорде игра предложит вписать короткую историю - что это был за день.</p>
+        <table class="records-table" id="recordsTable">
+          <thead>
+          <tr>
+            <th>Метрика</th>
+            <th>Рекорд</th>
+            <th>Дата / период</th>
+            <th>История (подсказка при наведении)</th>
+          </tr>
+          </thead>
+          <tbody id="recordsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Прокачка себя -->
+    <section id="self">
+      <div class="card">
+        <h2>Прокачка себя</h2>
+        <p>
+          Список действий, которые делают тебя лучше для отношений: спорт, вокал, стиль, терапия, обучение и т.д.
+          СА за них можно вручную учитывать в «Сегодня» (например, в поле «Подходы/преодоление себя» или прибавляя в голове).
+        </p>
+
+        <h3>Добавить действие</h3>
+        <div class="inline-inputs">
+          <div>
+            <label for="selfActionName">Название действия</label>
+            <input type="text" id="selfActionName" placeholder="Спортзал, вокал, новая стрижка...">
+          </div>
+          <div>
+            <label for="selfActionSa">Рекомендуемая СА</label>
+            <input type="number" id="selfActionSa" step="0.5" value="1">
+          </div>
+        </div>
+        <label for="selfActionNotes">Заметка</label>
+        <textarea id="selfActionNotes" placeholder="Зачем это действие, какой эффект, как часто делать..."></textarea>
+
+        <button class="btn" id="btnAddSelfAction" style="margin-top:6px;">➕ Добавить действие</button>
+      </div>
+
+      <div class="card">
+        <h3>Список действий</h3>
+        <table class="self-table">
+          <thead>
+          <tr>
+            <th>Название</th>
+            <th>Реком. СА</th>
+            <th>Заметка</th>
+          </tr>
+          </thead>
+          <tbody id="selfActionsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Календарь -->
+    <section id="calendar">
+      <div class="card">
+        <h2>Календарь свиданий и подходов</h2>
+        <p>
+          Здесь идея простая: ты ведешь игру в этом приложении и параллельно используешь Google Календарь для планирования свиданий,
+          счастливых часов и больших этапов.
+        </p>
+
+        <h3>Как привязать игру к Google Календарю</h3>
+        <ol style="font-size:13px; line-height:1.6;">
+          <li>Создай отдельный календарь в Google (например, «Поиграем?😏»).</li>
+          <li>Помечай в нем:
+            <ul>
+              <li>свидания (название события + имя девушки),</li>
+              <li>планы по подходам (например «10 соц-подходов в ТЦ»),</li>
+              <li>важные этапы (1-е свидание, секс, переход в отношения).</li>
+            </ul>
+          </li>
+          <li>Раз в день/неделю сверяйся: открывай календарь и переносишь важные моменты во вкладки «Сегодня» и «Знакомства».</li>
+          <li>Если используешь Google Sheets, можно дополнительно:
+            <ul>
+              <li>экспортировать календарь в таблицу,</li>
+              <li>или через сервисы типа Make/Zapier настроить автоматическую запись событий в таблицу.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <p class="hint">
+          В этом прототипе нет прямой технической интеграции с Google API, но ты можешь использовать календарь
+          как визуальный таймлайн, а эту игру - как подробный трекер.
+        </p>
+      </div>
+    </section>
+
+    <!-- Настройки -->
+    <section id="settings">
+      <div class="card">
+        <h2>Настройки игрока</h2>
+        <div class="inline-inputs">
+          <div>
+            <label for="playerNameInput">Ник/имя игрока</label>
+            <input type="text" id="playerNameInput" value="Рамиль">
+          </div>
+          <div>
+            <label for="shareSaValue">СА за «поделился с другом/наставником»</label>
+            <input type="number" id="shareSaValue" value="3" step="1">
+          </div>
+        </div>
+
+        <h3>Названия уровней и пороги (их всего 10)</h3>
+        <table class="levels-table" id="levelsTable">
+          <thead>
+          <tr>
+            <th>#</th>
+            <th>Название уровня (редактируемое)</th>
+            <th>Минимум СА для уровня</th>
+          </tr>
+          </thead>
+          <tbody id="levelsTableBody">
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:16px;">Названия глав/миссий</h3>
+        <div class="inline-inputs">
+          <div>
+            <label for="chapter1Name">Глава 1</label>
+            <input type="text" id="chapter1Name" value="Глава 1: Социальный старт">
+          </div>
+          <div>
+            <label for="chapter2Name">Глава 2</label>
+            <input type="text" id="chapter2Name" value="Глава 2: Свидания">
+          </div>
+        </div>
+        <div class="inline-inputs">
+          <div>
+            <label for="chapter3Name">Глава 3</label>
+            <input type="text" id="chapter3Name" value="Глава 3: Интим и близость">
+          </div>
+          <div>
+            <label for="chapter4Name">Глава 4</label>
+            <input type="text" id="chapter4Name" value="Глава 4: Выбор отношений">
+          </div>
+        </div>
+
+        <h3 style="margin-top:16px;">Список стратегий на период</h3>
+        <textarea id="strategyList" placeholder="Каждая стратегия с новой строки..."></textarea>
+        <p class="hint">
+          Примеры стратегий: «Фокус на социальных подходах», «Фокус на подходах к девушкам», «Фокус на приглашениях на свидания»,
+          «Честность и прояснение формата», «Легкий режим: минимум 1 действие, но каждый день».
+        </p>
+
+        <h3 style="margin-top:16px;">Настройки аватара</h3>
+        <p style="font-size:13px;">
+          Можно загрузить разные картинки под разные уровни. Когда ты переходишь на новый уровень, аватар автоматически меняется.
+        </p>
+        <div class="inline-inputs">
+          <div>
+            <label for="avatarLevelSelect">Уровень для аватара</label>
+            <select id="avatarLevelSelect"></select>
+          </div>
+          <div>
+            <label for="avatarFile">Картинка для выбранного уровня</label>
+            <input type="file" id="avatarFile" accept="image/*">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Правила -->
+    <section id="rules">
+      <div class="card">
+        <h2>Правила игры</h2>
+
+        <h3>1. Сила Альфы (СА)</h3>
+        <ul style="font-size:13px; line-height:1.6%;">
+          <li>СА - это твой основной счетчик прогресса.</li>
+          <li>Рекомендуемые значения:
+            <ul>
+              <li>Подход/общение с девушкой - <b>+1 СА</b></li>
+              <li>Получил телефон/телеграм - <b>+2 СА</b></li>
+              <li>Подход/общение с другими людьми, любое преодоление себя - <b>+0.5 СА</b></li>
+              <li>1-е/2-е/3-е свидание - <b>+3 / +5 / +7 СА</b></li>
+              <li>Секс - <b>+30 СА</b></li>
+              <li>Поделился прогрессом с другом/наставником - по умолчанию <b>+3 СА</b> (можно настроить).</li>
+              <li>Карточка удачи - смотри рекомендуемое значение на карте.</li>
+              <li>Штрафы (например, мастурбация, слив энергии на переписки) - <b>вводишь в поле «Штраф СА»</b> как положительное число, которое вычитается из СА.</li>
+            </ul>
+          </li>
+          <li>В конце дня СА считается автоматически по формуле из введенных действий и карточек удачи.</li>
+        </ul>
+
+        <h3>2. Стрик (серия без пропусков)</h3>
+        <ul style="font-size:13px; line-height:1.6%;">
+          <li><b>Активный день</b> - когда за день набрано СА > 0 и запись сохранена во вкладке «Сегодня».</li>
+          <li><b>Стрик растет</b>, если подряд идут активные дни без пропусков.</li>
+          <li><b>Если есть день с СА = 0</b>, при следующем активном дне стрик считается оборванным и идет заново.</li>
+          <li>СА при этом <b>не обнуляется</b> - общий прогресс остается.</li>
+        </ul>
+
+        <h3>3. Уровни героя</h3>
+        <p style="font-size:13px;">
+          Есть 10 уровней. По умолчанию:
+        </p>
+        <ol style="font-size:13px; line-height:1.6%;">
+          <li>Застенчивый наблюдатель</li>
+          <li>Социальный разведчик</li>
+          <li>Разогретый коммуникабельщик</li>
+          <li>Флиртующий игрок</li>
+          <li>Постоянный свиданщик</li>
+          <li>Честный любовник</li>
+          <li>Осознанный партнер</li>
+          <li>Магнетический лидер</li>
+          <li>Сознательный выборщик семьи</li>
+          <li>Легенда своих отношений</li>
+        </ol>
+        <p class="hint">
+          Пороги СА и названия можно править в Настройках. Уровень определяется текущей суммой СА.
+        </p>
+
+        <h3>4. Карточки и главы</h3>
+        <ul style="font-size:13px; line-height:1.6%;">
+          <li>В каждой главе доступны только определенные типы карточек:
+            <ul>
+              <li>Глава 1 - СОЦ / ЮМОР / СВОИ (без ИНТ).</li>
+              <li>Глава 2 - добавляются СВИД.</li>
+              <li>Глава 3 - добавляются ИНТ и РАЗБ.</li>
+              <li>Глава 4 - все сразу.</li>
+            </ul>
+          </li>
+          <li>Карточку можно вытянуть во вкладке «Сегодня» - система сама подберет подходящую по текущей главе.</li>
+        </ul>
+
+        <h3>5. Бейджи и рекорды</h3>
+        <ul style="font-size:13px; line-height:1.6%;">
+          <li>Часть бейджей автоматические (например, 1000 подходов, 100 свиданий, 2 месяца в игре, контакты).</li>
+          <li>Часть - ты заводишь сам и отмечаешь по факту выполнения (отмечается как «еще в пути» / «получен» логически в голове).</li>
+          <li>При новом рекорде (подходы, контакты, СА за день, секс за неделю/месяц) игра предложит записать мини-историю дня.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Личный кабинет -->
+    <section id="social">
+      <div class="card">
+        <h2>Личный кабинет и друзья (прототип)</h2>
+        <p>
+          Здесь можно хранить прогресс друзей и визуально сравнивать. Пока все заполняется вручную -
+          как будто у вас мини-таблица лидеров.
+        </p>
+
+        <h3>Добавить друга</h3>
+        <div class="inline-inputs">
+          <div>
+            <label for="friendName">Имя / ник друга</label>
+            <input type="text" id="friendName" placeholder="Например: Артем">
+          </div>
+          <div>
+            <label for="friendSa">Его СА (примерно)</label>
+            <input type="number" id="friendSa" step="1" value="0">
+          </div>
+        </div>
+        <label for="friendComment">Комментарий</label>
+        <textarea id="friendComment" placeholder="Например: делает 5 подходов в день, ходит на свидания 2 раза в неделю..."></textarea>
+        <button class="btn" id="btnAddFriend" style="margin-top:6px;">➕ Добавить друга</button>
+      </div>
+
+      <div class="card">
+        <h3>Прогресс друзей</h3>
+        <p class="hint">
+          Полоска показывает прогресс друга относительно максимального СА среди вас всех (ты + друзья).
+        </p>
+        <div id="friendsList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<audio id="successSound">
+  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQAAAAA=" type="audio/wav">
+</audio>
+
+<script>
+  // Простой deepClone вместо structuredClone для поддержки старых браузеров
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  // ======= БАЗОВОЕ СОСТОЯНИЕ =======
+  const defaultLevels = [
+    { threshold: 0,   name: "Застенчивый наблюдатель" },
+    { threshold: 50,  name: "Социальный разведчик" },
+    { threshold: 150, name: "Разогретый коммуникабельщик" },
+    { threshold: 300, name: "Флиртующий игрок" },
+    { threshold: 500, name: "Постоянный свиданщик" },
+    { threshold: 800, name: "Честный любовник" },
+    { threshold: 1200, name: "Осознанный партнер" },
+    { threshold: 1700, name: "Магнетический лидер" },
+    { threshold: 2300, name: "Сознательный выборщик семьи" },
+    { threshold: 3000, name: "Легенда своих отношений" }
+  ];
+
+  const defaultStrategyOptions = [
+    "Фокус на социальных подходах (люди в целом)",
+    "Фокус на подходах к девушкам",
+    "Фокус на приглашениях на свидания",
+    "Фокус на честности и проговаривании формата",
+    "Легкий режим: минимум 1 действие, но каждый день"
+  ];
+
+  const defaultState = {
+    playerName: "Рамиль",
+    saTotal: 0,
+    spTotal: 0,
+    streak: 0,
+    lastActiveDate: null,
+    levels: defaultLevels,
+    chapterNames: [
+      "Глава 1: Социальный старт",
+      "Глава 2: Свидания",
+      "Глава 3: Интим и близость",
+      "Глава 4: Выбор отношений"
+    ],
+    missionText: "",
+    goals: { long: "", mid: "", short: "" },
+    shareSaValue: 3,
+    avatars: {},
+    days: {},
+    stats: {
+      totalApproachesGirls: 0,
+      totalApproachesOthers: 0,
+      totalContactsGirls: 0
+    },
+    records: {
+      maxApproachesGirlsDay: null,
+      maxApproachesOthersDay: null,
+      maxContactsDay: null,
+      maxSaDay: null,
+      sexWeek: null,
+      sexMonth: null
+    },
+    badgesCustom: [],
+    badgeSeen: {},
+    girls: [],
+    cards: [],
+    strategyOptions: defaultStrategyOptions,
+    desires: [],
+    places: [],
+    routes: [],
+    selfActions: [],
+    friends: []
+  };
+
+  let state = loadState();
+  let todayCardSaTotal = 0;
+
+  // ======= ХЕЛПЕРЫ ХРАНЕНИЯ =======
+  function saveState() {
+    localStorage.setItem("sexGameStateV2", JSON.stringify(state));
+    renderAll();
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem("sexGameStateV2");
+      if (!raw) return deepClone(defaultState);
+      const parsed = JSON.parse(raw);
+      const merged = Object.assign(deepClone(defaultState), parsed);
+      if (!merged.records) merged.records = deepClone(defaultState.records);
+      if (!("sexWeek" in merged.records)) merged.records.sexWeek = null;
+      if (!("sexMonth" in merged.records)) merged.records.sexMonth = null;
+      if (!merged.badgeSeen) merged.badgeSeen = {};
+      if (!merged.strategyOptions || !merged.strategyOptions.length) merged.strategyOptions = defaultStrategyOptions.slice();
+      if (!merged.desires) merged.desires = [];
+      if (!merged.places) merged.places = [];
+      if (!merged.routes) merged.routes = [];
+      if (!merged.selfActions) merged.selfActions = [];
+      if (!merged.friends) merged.friends = [];
+      return merged;
+    } catch (e) {
+      console.error("loadState error", e);
+      return deepClone(defaultState);
+    }
+  }
+
+  function getTodayStr() {
+    const d = new Date();
+    return d.toISOString().slice(0,10);
+  }
+  function getYesterdayStr() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return d.toISOString().slice(0,10);
+  }
+
+  function daysDiff(d1, d2) {
+    const a = new Date(d1);
+    const b = new Date(d2);
+    const diff = Math.round((a - b)/86400000);
+    return diff;
+  }
+
+  // ======= ISO WEEK =======
+  function getISOWeek(dateStr) {
+    const d = new Date(dateStr);
+    d.setHours(0,0,0,0);
+    d.setDate(d.getDate() + 4 - (d.getDay() || 7));
+    const yearStart = new Date(d.getFullYear(),0,1);
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return { year: d.getFullYear(), week: weekNo };
+  }
+
+  function getWeekKey(dateStr) {
+    const {year, week} = getISOWeek(dateStr);
+    return year + "-W" + String(week).padStart(2, "0");
+  }
+
+  // ======= НАВИГАЦИЯ =======
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const tab = btn.dataset.tab;
+      document.querySelectorAll("main section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === tab);
+      });
+    });
+  });
+
+  // ======= ДАТА В "СЕГОДНЯ" =======
+  const todayDateInput = document.getElementById("todayDate");
+  document.getElementById("btnTodayDate").addEventListener("click", () => {
+    todayDateInput.value = getTodayStr();
+    todayCardSaTotal = 0;
+    recalcSaDay();
+  });
+  document.getElementById("btnYesterdayDate").addEventListener("click", () => {
+    todayDateInput.value = getYesterdayStr();
+    todayCardSaTotal = 0;
+    recalcSaDay();
+  });
+  todayDateInput.value = getTodayStr();
+
+  // ======= МИССИЯ И ЦЕЛИ =======
+  const missionText = document.getElementById("missionText");
+  missionText.value = state.missionText || "";
+  missionText.addEventListener("input", () => {
+    state.missionText = missionText.value;
+    saveState();
+  });
+
+  const goalLong = document.getElementById("goalLong");
+  const goalMid = document.getElementById("goalMid");
+  const goalShort = document.getElementById("goalShort");
+  goalLong.value = state.goals.long || "";
+  goalMid.value = state.goals.mid || "";
+  goalShort.value = state.goals.short || "";
+  [goalLong, goalMid, goalShort].forEach((el) => {
+    el.addEventListener("input", () => {
+      if (el === goalLong) state.goals.long = el.value;
+      if (el === goalMid) state.goals.mid = el.value;
+      if (el === goalShort) state.goals.short = el.value;
+      saveState();
+    });
+  });
+
+  // ======= КОНКРЕТНЫЕ ЦЕЛИ =======
+  const desiresTableBody = document.getElementById("desiresTableBody");
+  document.getElementById("btnAddDesire").addEventListener("click", () => {
+    const type = document.getElementById("desireType").value;
+    const text = document.getElementById("desireText").value.trim();
+    if (!text) {
+      alert("Напиши текст цели");
+      return;
+    }
+    state.desires.push({
+      id: Date.now(),
+      type,
+      text,
+      done: false
+    });
+    document.getElementById("desireText").value = "";
+    saveState();
+  });
+
+  function renderDesires() {
+    desiresTableBody.innerHTML = "";
+    state.desires.forEach(d => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${d.type.toUpperCase()}</td>
+        <td>${d.text}</td>
+        <td>
+          <button class="btn secondary" data-desire-toggle="${d.id}">
+            ${d.done ? "✅ Выполнено" : "Отметить выполненным"}
+          </button>
+        </td>
+      `;
+      desiresTableBody.appendChild(tr);
+    });
+
+    desiresTableBody.querySelectorAll("button[data-desire-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.desireToggle);
+        const item = state.desires.find(x => x.id === id);
+        if (!item) return;
+        item.done = !item.done;
+        saveState();
+      });
+    });
+  }
+
+  // ======= НАСТРОЙКИ: ИМЯ, ШЕРИНГ, ГЛАВЫ =======
+  const playerNameInput = document.getElementById("playerNameInput");
+  const playerNameLabel = document.getElementById("playerNameLabel");
+  playerNameInput.value = state.playerName;
+  playerNameLabel.textContent = state.playerName;
+  playerNameInput.addEventListener("input", () => {
+    state.playerName = playerNameInput.value || "Игрок";
+    saveState();
+  });
+
+  const shareSaValueInput = document.getElementById("shareSaValue");
+  shareSaValueInput.value = state.shareSaValue;
+  shareSaValueInput.addEventListener("input", () => {
+    state.shareSaValue = Number(shareSaValueInput.value) || 0;
+    recalcSaDay();
+    saveState();
+  });
+
+  const chapterInputs = [
+    document.getElementById("chapter1Name"),
+    document.getElementById("chapter2Name"),
+    document.getElementById("chapter3Name"),
+    document.getElementById("chapter4Name")
+  ];
+  chapterInputs.forEach((inp, idx) => {
+    inp.value = state.chapterNames[idx] || defaultState.chapterNames[idx];
+    inp.addEventListener("input", () => {
+      state.chapterNames[idx] = inp.value || defaultState.chapterNames[idx];
+      const sel = document.getElementById("todayChapter");
+      sel.options[idx].textContent = state.chapterNames[idx];
+      saveState();
+    });
+  });
+
+  // ======= УРОВНИ =======
+  const levelsTableBody = document.getElementById("levelsTableBody");
+
+  function renderLevelsTable() {
+    levelsTableBody.innerHTML = "";
+    state.levels.forEach((lvl, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${idx+1}</td>
+        <td><input type="text" value="${lvl.name}" data-level-name="${idx}" style="width:100%;"></td>
+        <td><input type="number" value="${lvl.threshold}" data-level-th="${idx}" style="width:100%;"></td>
+      `;
+      levelsTableBody.appendChild(tr);
+    });
+
+    levelsTableBody.querySelectorAll("input[data-level-name]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const idx = Number(inp.dataset.levelName);
+        state.levels[idx].name = inp.value || defaultLevels[idx].name;
+        saveState();
+      });
+    });
+    levelsTableBody.querySelectorAll("input[data-level-th]").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const idx = Number(inp.dataset.levelTh);
+        state.levels[idx].threshold = Number(inp.value) || 0;
+        state.levels.sort((a,b)=>a.threshold-b.threshold);
+        saveState();
+      });
+    });
+  }
+
+  function getCurrentLevelIndex() {
+    const sa = state.saTotal;
+    let idx = 0;
+    for (let i = 0; i < state.levels.length; i++) {
+      if (sa >= state.levels[i].threshold) idx = i;
+    }
+    return idx;
+  }
+
+  function getNextLevelInfo() {
+    const idx = getCurrentLevelIndex();
+    const curr = state.levels[idx];
+    const next = state.levels[idx+1];
+    if (!next) return { nextName: curr.name, toNext: 0, from: curr.threshold, to: curr.threshold };
+    const toNext = Math.max(0, next.threshold - state.saTotal);
+    return { nextName: next.name, toNext, from: curr.threshold, to: next.threshold };
+  }
+
+  // ======= АВАТАРЫ =======
+  const avatarImg = document.getElementById("avatarImg");
+  const avatarLevelSelect = document.getElementById("avatarLevelSelect");
+  const avatarFile = document.getElementById("avatarFile");
+
+  function initAvatarLevelSelect() {
+    avatarLevelSelect.innerHTML = "";
+    state.levels.forEach((lvl, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${idx+1}: ${lvl.name}`;
+      avatarLevelSelect.appendChild(opt);
+    });
+  }
+
+  avatarFile.addEventListener("change", () => {
+    const file = avatarFile.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    const idx = avatarLevelSelect.value;
+    reader.onload = e => {
+      state.avatars[idx] = e.target.result;
+      saveState();
+      updateAvatar();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function updateAvatar() {
+    const lvlIdx = getCurrentLevelIndex();
+    const dataUrl = state.avatars[lvlIdx];
+    if (dataUrl) {
+      avatarImg.src = dataUrl;
+      avatarImg.style.background = "none";
+    } else {
+      avatarImg.src = "";
+      avatarImg.style.background = "radial-gradient(circle,#31315a,#05050a)";
+    }
+  }
+
+  // ======= СТРАТЕГИИ =======
+  const strategyList = document.getElementById("strategyList");
+  const todayStrategySelect = document.getElementById("todayStrategySelect");
+  const todayStrategyCustom = document.getElementById("todayStrategyCustom");
+
+  function renderStrategySettings() {
+    if (strategyList) {
+      strategyList.value = (state.strategyOptions || []).join("\n");
+    }
+  }
+
+  strategyList.addEventListener("input", () => {
+    const lines = strategyList.value.split("\n")
+      .map(s => s.trim())
+      .filter(s => s.length > 0);
+    state.strategyOptions = lines.length ? lines : defaultStrategyOptions.slice();
+    renderStrategySelect();
+    saveState();
+  });
+
+  function renderStrategySelect() {
+    if (!todayStrategySelect) return;
+    todayStrategySelect.innerHTML = "";
+    (state.strategyOptions || []).forEach(optText => {
+      const opt = document.createElement("option");
+      opt.value = optText;
+      opt.textContent = optText;
+      todayStrategySelect.appendChild(opt);
+    });
+    const customOpt = document.createElement("option");
+    customOpt.value = "__custom";
+    customOpt.textContent = "Своя стратегия";
+    todayStrategySelect.appendChild(customOpt);
+  }
+
+  // ======= КАРТОЧКИ УДАЧИ =======
+  const cardsBase = [
+    { id: 1, category: "СОЦ", sa: 2, text: "Спроси дорогу до метро у трех разных людей." },
+    { id: 2, category: "СОЦ", sa: 3, text: "Улыбнись и скажи комплимент трем незнакомым людям." },
+    { id: 3, category: "СВИД", sa: 5, text: "Напиши одной девушке и пригласи на кофе в конкретный день и время." },
+    { id: 4, category: "ИНТ", sa: 10, text: "Честно проговори с партнершей, чего ты хочешь в сексе, без оправданий." },
+    { id: 5, category: "РАЗБ", sa: 4, text: "Сделай письменный разбор трех последних свиданий: что зашло, что нет." },
+    { id: 6, category: "ЮМОР", sa: 3, text: "Придумай и отправь смешное, но уважительное сообщение девушке, с которой уже общаешься." },
+    { id: 7, category: "СОЦ", sa: 2, text: "Спроси у баристы/кассира, какой у них сегодня лучший выбор, и заведи короткий диалог." },
+    { id: 8, category: "СВОИ", sa: 5, text: "Любой свой эксперимент, который тебя немного пугает, но заводит." }
+  ];
+
+  if (!state.cards || !state.cards.length) {
+    state.cards = cardsBase;
+  }
+
+  const cardsTableBody = document.getElementById("cardsTableBody");
+
+  function renderCardsTable() {
+    cardsTableBody.innerHTML = "";
+    state.cards.forEach(card => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${card.id}</td>
+        <td><span class="tag">${card.category}</span></td>
+        <td>${card.text}</td>
+        <td>${card.sa}</td>
+      `;
+      cardsTableBody.appendChild(tr);
+    });
+  }
+
+  document.getElementById("btnAddCustomCard").addEventListener("click", () => {
+    const cat = document.getElementById("customCardCategory").value;
+    const sa = Number(document.getElementById("customCardSa").value) || 0;
+    const text = document.getElementById("customCardText").value.trim();
+       if (!text) {
+      alert("Напиши текст карточки");
+      return;
+    }
+    const id = state.cards.length ? Math.max(...state.cards.map(c=>c.id)) + 1 : 1;
+    state.cards.push({ id, category: cat, sa, text });
+    document.getElementById("customCardText").value = "";
+    saveState();
+  });
+
+  function allowedCategoriesForChapter(chapter) {
+    if (chapter === 1) return ["СОЦ","ЮМОР","СВОИ"];
+    if (chapter === 2) return ["СОЦ","ЮМОР","СВОИ","СВИД"];
+    if (chapter === 3) return ["СОЦ","ЮМОР","СВОИ","СВИД","ИНТ","РАЗБ"];
+    if (chapter === 4) return ["СОЦ","ЮМОР","СВОИ","СВИД","ИНТ","РАЗБ"];
+    return ["СОЦ","ЮМОР","СВОИ","СВИД","ИНТ","РАЗБ"];
+  }
+
+  document.getElementById("btnDrawCard").addEventListener("click", () => {
+    const chapterSel = document.getElementById("todayChapter");
+    const chapterVal = Number(chapterSel.value);
+    const allowed = allowedCategoriesForChapter(chapterVal);
+    const filtered = state.cards.filter(c => allowed.includes(c.category));
+    if (!filtered.length) {
+      alert("Нет карточек для этой главы. Добавь свои во вкладке 'Карточки'.");
+      return;
+    }
+    const card = filtered[Math.floor(Math.random() * filtered.length)];
+    todayCardSaTotal += card.sa;
+    const luckyField = document.getElementById("todayLuckyCard");
+    const prefix = `[${card.category}] ${card.text} (СА+${card.sa})`;
+    luckyField.value = luckyField.value
+      ? luckyField.value + " | " + prefix
+      : prefix;
+    recalcSaDay();
+  });
+
+  // ======= АВТОПОДСЧЕТ СА ЗА ДЕНЬ =======
+  function recalcSaDay() {
+    const apprGirls = Number(document.getElementById("todayApproachesGirls").value) || 0;
+    const contactsGirls = Number(document.getElementById("todayContactsGirls").value) || 0;
+    const apprOthers = Number(document.getElementById("todayApproachesOthers").value) || 0;
+    const dateStage = document.getElementById("todayDateStage").value;
+    const share = document.getElementById("todayShare").value;
+    const penalty = Number(document.getElementById("todayPenalty").value) || 0;
+
+    let sa = 0;
+    sa += apprGirls * 1;
+    sa += contactsGirls * 2;
+    sa += apprOthers * 0.5;
+
+    let dateStageSa = 0;
+    if (dateStage === "1") dateStageSa = 3;
+    if (dateStage === "2") dateStageSa = 5;
+    if (dateStage === "3") dateStageSa = 7;
+    if (dateStage === "sex") dateStageSa = 30;
+    sa += dateStageSa;
+
+    if (share === "yes") {
+      sa += state.shareSaValue;
+    }
+
+    sa += todayCardSaTotal;
+
+    sa -= penalty;
+
+    const saField = document.getElementById("todaySaDay");
+    saField.value = sa.toFixed(1);
+  }
+
+  ["todayApproachesGirls","todayContactsGirls","todayApproachesOthers","todayPenalty"].forEach(id => {
+    document.getElementById(id).addEventListener("input", recalcSaDay);
+  });
+  document.getElementById("todayDateStage").addEventListener("change", recalcSaDay);
+  document.getElementById("todayShare").addEventListener("change", recalcSaDay);
+
+  // ======= СОХРАНЕНИЕ ДНЯ =======
+  const successSound = document.getElementById("successSound");
+  document.getElementById("btnSaveDay").addEventListener("click", () => {
+    const date = todayDateInput.value || getTodayStr();
+    const chapter = Number(document.getElementById("todayChapter").value);
+
+    const stratSelect = document.getElementById("todayStrategySelect");
+    const stratCustom = document.getElementById("todayStrategyCustom").value.trim();
+    let strategy = "";
+    if (stratSelect.value === "__custom") {
+      strategy = stratCustom || "Своя стратегия";
+    } else {
+      strategy = stratSelect.value;
+    }
+
+    const datesCount = Number(document.getElementById("todayDatesCount").value) || 0;
+    const apprGirls = Number(document.getElementById("todayApproachesGirls").value) || 0;
+    const contactsGirls = Number(document.getElementById("todayContactsGirls").value) || 0;
+    const apprOthers = Number(document.getElementById("todayApproachesOthers").value) || 0;
+    const dateStage = document.getElementById("todayDateStage").value;
+    const luckyCard = document.getElementById("todayLuckyCard").value.trim();
+    const share = document.getElementById("todayShare").value;
+    const bestMoment = document.getElementById("todayBestMoment").value.trim();
+    const mood = document.getElementById("todayMood").value.trim();
+
+    recalcSaDay();
+    const saDay = Number(document.getElementById("todaySaDay").value) || 0;
+
+    const prevEntry = state.days[date];
+    const prevSaDay = prevEntry ? (prevEntry.saTotalDay || 0) : 0;
+
+    state.days[date] = {
+      date,
+      chapter,
+      strategy,
+      datesCount,
+      apprGirls,
+      contactsGirls,
+      apprOthers,
+      dateStage,
+      luckyCard,
+      saTotalDay: saDay,
+      share,
+      bestMoment,
+      mood,
+      cardSa: todayCardSaTotal
+    };
+
+    state.saTotal += (saDay - prevSaDay);
+    state.stats.totalApproachesGirls += (apprGirls - (prevEntry?.apprGirls || 0));
+    state.stats.totalApproachesOthers += (apprOthers - (prevEntry?.apprOthers || 0));
+    state.stats.totalContactsGirls += (contactsGirls - (prevEntry?.contactsGirls || 0));
+
+    updateStreak(date, saDay > 0);
+    updateRecords(date, apprGirls, apprOthers, contactsGirls, saDay);
+    recalcSexRecords();
+
+    try { successSound.play().catch(()=>{}); } catch(e){}
+
+    const msg = document.getElementById("saveDayMessage");
+    msg.textContent = "Сохранено! (+СА учтено, стрик и рекорды обновлены)";
+    setTimeout(() => msg.textContent = "", 3000);
+
+    saveState();
+  });
+
+  function updateStreak(dateStr, isActive) {
+    if (!isActive) {
+      if (!state.lastActiveDate || daysDiff(dateStr, state.lastActiveDate) > 1) {
+        state.streak = 0;
+      }
+      return;
+    }
+    if (!state.lastActiveDate) {
+      state.streak = 1;
+    } else {
+      const diff = daysDiff(dateStr, state.lastActiveDate);
+      if (diff === 0) {
+        // тот же день - стрик не меняем
+      } else if (diff === 1) {
+        state.streak += 1;
+      } else if (diff > 1) {
+        state.streak = 1;
+      }
+    }
+    state.lastActiveDate = dateStr;
+  }
+
+  function promptRecordStory(metricName) {
+    const note = prompt("Новый рекорд по: " + metricName + ". Кратко опиши, что это был за день:");
+    return note || "";
+  }
+
+  function updateRecords(date, apprGirls, apprOthers, contactsGirls, saTotalDay) {
+    const r = state.records;
+
+    if (!r.maxApproachesGirlsDay || apprGirls > r.maxApproachesGirlsDay.value) {
+      r.maxApproachesGirlsDay = {
+        metric: "Подходы к девушкам за день",
+        value: apprGirls,
+        date,
+        note: apprGirls ? promptRecordStory("подходам к девушкам") : ""
+      };
+    }
+    if (!r.maxApproachesOthersDay || apprOthers > r.maxApproachesOthersDay.value) {
+      r.maxApproachesOthersDay = {
+        metric: "Социальные подходы/общение за день",
+        value: apprOthers,
+        date,
+        note: apprOthers ? promptRecordStory("социальным подходам") : ""
+      };
+    }
+    if (!r.maxContactsDay || contactsGirls > r.maxContactsDay.value) {
+      r.maxContactsDay = {
+        metric: "Телефонов девушек за день",
+        value: contactsGirls,
+        date,
+        note: contactsGirls ? promptRecordStory("телефонам девушек") : ""
+      };
+    }
+    if (!r.maxSaDay || saTotalDay > r.maxSaDay.value) {
+      r.maxSaDay = {
+        metric: "СА за день",
+        value: saTotalDay,
+        date,
+        note: saTotalDay ? promptRecordStory("Силе Альфы за день") : ""
+      };
+    }
+  }
+
+  // ======= РЕКОРДЫ ПО СЕКСУ =======
+  function recalcSexRecords() {
+    const daysArr = Object.values(state.days);
+    if (!daysArr.length) {
+      state.records.sexWeek = null;
+      state.records.sexMonth = null;
+      return;
+    }
+
+    const weekMap = {};
+    const monthMap = {};
+
+    daysArr.forEach(d => {
+      if (d.dateStage === "sex") {
+        const wk = getWeekKey(d.date);
+        const mk = d.date.slice(0,7);
+        weekMap[wk] = (weekMap[wk] || 0) + 1;
+        monthMap[mk] = (monthMap[mk] || 0) + 1;
+      }
+    });
+
+    let bestWeekKey = null;
+    let bestWeekVal = 0;
+    Object.entries(weekMap).forEach(([k,v]) => {
+      if (v > bestWeekVal) {
+        bestWeekVal = v;
+        bestWeekKey = k;
+      }
+    });
+
+    let bestMonthKey = null;
+    let bestMonthVal = 0;
+    Object.entries(monthMap).forEach(([k,v]) => {
+      if (v > bestMonthVal) {
+        bestMonthVal = v;
+        bestMonthKey = k;
+      }
+    });
+
+    if (bestWeekVal > 0) {
+      state.records.sexWeek = {
+        metric: "Секс за неделю",
+        value: bestWeekVal,
+        date: bestWeekKey,
+        note: `Неделя ${bestWeekKey}: ${bestWeekVal} раз(а) секса.`
+      };
+    } else {
+      state.records.sexWeek = null;
+    }
+
+    if (bestMonthVal > 0) {
+      state.records.sexMonth = {
+        metric: "Секс за месяц",
+        value: bestMonthVal,
+        date: bestMonthKey,
+        note: `Месяц ${bestMonthKey}: ${bestMonthVal} раз(а) секса.`
+      };
+    } else {
+      state.records.sexMonth = null;
+    }
+  }
+
+  // ======= ЗНАКОМСТВА =======
+  const girlsTableBody = document.getElementById("girlsTableBody");
+  const girlsFilterStage = document.getElementById("girlsFilterStage");
+  const girlsFilterOuterMin = document.getElementById("girlsFilterOuterMin");
+  const girlsFilterInnerMin = document.getElementById("girlsFilterInnerMin");
+  const girlsFilterName = document.getElementById("girlsFilterName");
+
+  document.getElementById("btnAddGirl").addEventListener("click", () => {
+    const name = document.getElementById("girlName").value.trim();
+    const contact = document.getElementById("girlContact").value.trim();
+    const stage = document.getElementById("girlStage").value;
+    const outer = Number(document.getElementById("girlOuter").value) || 0;
+    const inner = Number(document.getElementById("girlInner").value) || 0;
+    const pzCount = Number(document.getElementById("girlPzCount").value) || 0;
+    const whereMet = document.getElementById("girlWhereMet").value.trim();
+    const location = document.getElementById("girlLocation").value.trim();
+    const schedule = document.getElementById("girlSchedule").value.trim();
+    const livesWith = document.getElementById("girlLivesWith").value.trim();
+    const values = document.getElementById("girlValues").value.trim();
+    const hobby = document.getElementById("girlHobby").value.trim();
+    const family = document.getElementById("girlFamily").value.trim();
+    const notes = document.getElementById("girlNotes").value.trim();
+    const photoFile = document.getElementById("girlPhoto").files[0];
+
+    if (!name) {
+      alert("Добавь хотя бы имя");
+      return;
+    }
+
+    const addGirlObj = (photoDataUrl) => {
+      const id = Date.now();
+      state.girls.push({
+        id, name, contact, stage, outer, inner, pzCount,
+        whereMet, location, schedule, livesWith,
+        values, hobby, family, notes, photoDataUrl
+      });
+      if (contact) {
+        state.stats.totalContactsGirls += 1;
+      }
+      document.getElementById("girlName").value = "";
+      document.getElementById("girlContact").value = "";
+      document.getElementById("girlOuter").value = "";
+      document.getElementById("girlInner").value = "";
+      document.getElementById("girlPzCount").value = "";
+      document.getElementById("girlWhereMet").value = "";
+      document.getElementById("girlLocation").value = "";
+      document.getElementById("girlSchedule").value = "";
+      document.getElementById("girlLivesWith").value = "";
+      document.getElementById("girlValues").value = "";
+      document.getElementById("girlHobby").value = "";
+      document.getElementById("girlFamily").value = "";
+      document.getElementById("girlNotes").value = "";
+      document.getElementById("girlPhoto").value = "";
+      saveState();
+    };
+
+    if (photoFile) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        addGirlObj(e.target.result);
+      };
+      reader.readAsDataURL(photoFile);
+    } else {
+      addGirlObj(null);
+    }
+  });
+
+  function renderGirlsTable() {
+    girlsTableBody.innerHTML = "";
+
+    const stageFilter = girlsFilterStage ? girlsFilterStage.value : "all";
+    const outerMin = Number(girlsFilterOuterMin?.value) || 0;
+    const innerMin = Number(girlsFilterInnerMin?.value) || 0;
+    const nameFilter = (girlsFilterName?.value || "").trim().toLowerCase();
+
+    state.girls
+      .filter(g => {
+        if (stageFilter !== "all" && g.stage !== stageFilter) return false;
+        if (outerMin && (g.outer || 0) < outerMin) return false;
+        if (innerMin && (g.inner || 0) < innerMin) return false;
+        if (nameFilter) {
+          const combined = (g.name + " " + (g.contact || "")).toLowerCase();
+          if (!combined.includes(nameFilter)) return false;
+        }
+        return true;
+      })
+      .forEach(g => {
+        const tr = document.createElement("tr");
+        const stageLabel = g.stage === "sex" ? "Секс" :
+          g.stage === "1" ? "1-е" :
+          g.stage === "2" ? "2-е" :
+          g.stage === "3" ? "3-е" : "—";
+        const hoverText =
+          `Где познакомились: ${g.whereMet || "-"}\n` +
+          `Где живет: ${g.location || "-"}\n` +
+          `График: ${g.schedule || "-"}\n` +
+          `С кем живет: ${g.livesWith || "-"}\n` +
+          `Ценности: ${g.values || "-"}\n` +
+          `Хобби/работа: ${g.hobby || "-"}\n` +
+          `Семья: ${g.family || "-"}\n` +
+          `Заметки: ${g.notes || "-"}`;
+        tr.innerHTML = `
+          <td>${g.photoDataUrl ? `<img src="${g.photoDataUrl}" style="width:40px;height:40px;border-radius:10px;object-fit:cover;">` : "—"}</td>
+          <td>${g.name}</td>
+          <td>${g.contact || "—"}</td>
+          <td>${stageLabel}</td>
+          <td>${g.outer || "—"}</td>
+          <td>${g.inner || "—"}</td>
+          <td>${typeof g.pzCount === "number" ? g.pzCount : "—"}</td>
+          <td title="${hoverText.replace(/"/g,'&quot;')}">
+            Наведи, чтобы вспомнить
+          </td>
+        `;
+        girlsTableBody.appendChild(tr);
+      });
+  }
+
+  if (girlsFilterStage) {
+    [girlsFilterStage, girlsFilterOuterMin, girlsFilterInnerMin, girlsFilterName].forEach(el => {
+      el.addEventListener("input", renderGirlsTable);
+    });
+  }
+
+  // ======= БЕЙДЖИ =======
+  const badgesTableBody = document.getElementById("badgesTableBody");
+
+  function getBaseBadges() {
+    const twoMonths = 60;
+    const dates = Object.keys(state.days).sort();
+    let daysInGame = 0;
+    if (dates.length) {
+      const first = dates[0];
+      const last = dates[dates.length-1];
+      daysInGame = Math.abs(daysDiff(last, first)) + 1;
+    }
+
+    return [
+      {
+        id: "1000-approaches",
+        icon: "👣",
+        name: "1000 подходов",
+        condition: "Сделать суммарно 1000 подходов/общений с девушками",
+        earned: state.stats.totalApproachesGirls >= 1000
+      },
+      {
+        id: "100-dates",
+        icon: "💘",
+        name: "100 свиданий",
+        condition: "Провести 100 свиданий (по полю «Свиданий за день»)",
+        earned: countTotalDates() >= 100
+      },
+      {
+        id: "2-months",
+        icon: "📆",
+        name: "2 месяца в игре",
+        condition: "Быть в игре минимум 60 дней между первой и последней записью",
+        earned: daysInGame >= twoMonths
+      },
+      {
+        id: "10-contacts",
+        icon: "📱",
+        name: "10 контактов",
+        condition: "Получить 10 телефонов/телеграмов девушек",
+        earned: state.stats.totalContactsGirls >= 10
+      },
+      {
+        id: "50-contacts",
+        icon: "📱",
+        name: "50 контактов",
+        condition: "Получить 50 телефонов/телеграмов девушек",
+        earned: state.stats.totalContactsGirls >= 50
+      },
+      {
+        id: "100-contacts",
+        icon: "📱",
+        name: "100 контактов",
+        condition: "Получить 100 телефонов/телеграмов девушек",
+        earned: state.stats.totalContactsGirls >= 100
+      }
+    ];
+  }
+
+  function countTotalDates() {
+    return Object.values(state.days).reduce((sum, d) => sum + (d.datesCount || 0), 0);
+  }
+
+  function renderBadgesTable() {
+    badgesTableBody.innerHTML = "";
+    const baseBadges = getBaseBadges();
+    const allBadges = [...baseBadges, ...state.badgesCustom];
+    allBadges.forEach(b => {
+      const tr = document.createElement("tr");
+      const isNew = b.earned && !state.badgeSeen[b.id];
+      tr.innerHTML = `
+        <td>
+          <div style="display:flex;align-items:center;gap:6px;">
+            ${b.icon || "🏅"}
+            ${isNew ? '<span class="new-dot"></span>' : ""}
+          </div>
+        </td>
+        <td>${b.name}</td>
+        <td>${b.condition}</td>
+        <td>${b.earned ? '<span class="badge earned">получен</span>' : '<span class="badge">еще в пути</span>'}</td>
+      `;
+      tr.addEventListener("click", () => {
+        if (b.earned) {
+          state.badgeSeen[b.id] = true;
+          saveState();
+        }
+      });
+      badgesTableBody.appendChild(tr);
+    });
+  }
+
+  document.getElementById("btnAddBadge").addEventListener("click", () => {
+    const icon = document.getElementById("customBadgeIcon").value.trim() || "🏅";
+    const name = document.getElementById("customBadgeName").value.trim();
+    const cond = document.getElementById("customBadgeCondition").value.trim();
+    if (!name || !cond) {
+      alert("Заполни название и условие бейджа");
+      return;
+    }
+    state.badgesCustom.push({
+      id: "custom-" + Date.now(),
+      icon,
+      name,
+      condition: cond,
+      earned: false
+    });
+    document.getElementById("customBadgeName").value = "";
+    document.getElementById("customBadgeCondition").value = "";
+    document.getElementById("customBadgeIcon").value = "";
+    saveState();
+  });
+
+  // ======= РЕКОРДЫ (ТАБЛИЦА) =======
+  const recordsTableBody = document.getElementById("recordsTableBody");
+
+  function renderRecordsTable() {
+    recordsTableBody.innerHTML = "";
+    Object.values(state.records).forEach(rec => {
+      if (!rec) return;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${rec.metric}</td>
+        <td>${rec.value}</td>
+        <td>${rec.date}</td>
+        <td title="${(rec.note || "").replace(/"/g,'&quot;')}">${rec.note ? "Наведи, чтобы прочитать" : "—"}</td>
+      `;
+      recordsTableBody.appendChild(tr);
+    });
+  }
+
+  // ======= МЕСТА =======
+  const placesTableBody = document.getElementById("placesTableBody");
+  document.getElementById("btnAddPlace").addEventListener("click", () => {
+    const name = document.getElementById("placeName").value.trim();
+    const type = document.getElementById("placeType").value;
+    const address = document.getElementById("placeAddress").value.trim();
+    const vibe = document.getElementById("placeVibe").value.trim();
+    const notes = document.getElementById("placeNotes").value.trim();
+    if (!name) {
+      alert("Добавь хотя бы название места");
+      return;
+    }
+    state.places.push({
+      id: Date.now(),
+      name,
+      type,
+      address,
+      vibe,
+      notes
+    });
+    document.getElementById("placeName").value = "";
+    document.getElementById("placeAddress").value = "";
+    document.getElementById("placeVibe").value = "";
+    document.getElementById("placeNotes").value = "";
+    saveState();
+  });
+
+  function renderPlacesTable() {
+    placesTableBody.innerHTML = "";
+    state.places.forEach(p => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${p.name}</td>
+        <td>${p.type}</td>
+        <td>${p.address || "—"}</td>
+        <td>${p.vibe || "—"}</td>
+        <td>${p.notes || "—"}</td>
+      `;
+      placesTableBody.appendChild(tr);
+    });
+  }
+
+  // ======= МАРШРУТЫ =======
+  const routesTableBody = document.getElementById("routesTableBody");
+  document.getElementById("btnAddRoute").addEventListener("click", () => {
+    const name = document.getElementById("routeName").value.trim();
+    const ctx = document.getElementById("routeContext").value;
+    const steps = document.getElementById("routeSteps").value.trim();
+    if (!name) {
+      alert("Добавь название маршрута");
+      return;
+    }
+    state.routes.push({
+      id: Date.now(),
+      name,
+      context: ctx,
+      steps
+    });
+    document.getElementById("routeName").value = "";
+    document.getElementById("routeSteps").value = "";
+    saveState();
+  });
+
+  function renderRoutesTable() {
+    routesTableBody.innerHTML = "";
+    state.routes.forEach(r => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.name}</td>
+        <td>${r.context}</td>
+        <td><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;margin:0;">${r.steps || ""}</pre></td>
+      `;
+      routesTableBody.appendChild(tr);
+    });
+  }
+
+  // ======= ПРОКАЧКА СЕБЯ =======
+  const selfActionsTableBody = document.getElementById("selfActionsTableBody");
+  document.getElementById("btnAddSelfAction").addEventListener("click", () => {
+    const name = document.getElementById("selfActionName").value.trim();
+    const sa = Number(document.getElementById("selfActionSa").value) || 0;
+    const notes = document.getElementById("selfActionNotes").value.trim();
+    if (!name) {
+      alert("Напиши название действия");
+      return;
+    }
+    state.selfActions.push({
+      id: Date.now(),
+      name,
+      sa,
+      notes
+    });
+    document.getElementById("selfActionName").value = "";
+    document.getElementById("selfActionSa").value = "1";
+    document.getElementById("selfActionNotes").value = "";
+    saveState();
+  });
+
+  function renderSelfActionsTable() {
+    selfActionsTableBody.innerHTML = "";
+    state.selfActions.forEach(a => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${a.name}</td>
+        <td>${a.sa}</td>
+        <td>${a.notes || "—"}</td>
+      `;
+      selfActionsTableBody.appendChild(tr);
+    });
+  }
+
+  // ======= ДРУЗЬЯ =======
+  const friendsListDiv = document.getElementById("friendsList");
+  document.getElementById("btnAddFriend").addEventListener("click", () => {
+    const name = document.getElementById("friendName").value.trim();
+    const sa = Number(document.getElementById("friendSa").value) || 0;
+    const comment = document.getElementById("friendComment").value.trim();
+    if (!name) {
+      alert("Напиши имя/ник друга");
+      return;
+    }
+    state.friends.push({
+      id: Date.now(),
+      name,
+      sa,
+      comment
+    });
+    document.getElementById("friendName").value = "";
+    document.getElementById("friendSa").value = "0";
+    document.getElementById("friendComment").value = "";
+    saveState();
+  });
+
+  function renderFriends() {
+    friendsListDiv.innerHTML = "";
+    if (!state.friends.length) {
+      friendsListDiv.innerHTML = `<p class="hint">Пока друзей нет. Можно добавить тех, с кем вместе двигаетесь в теме подходов/свиданий.</p>`;
+      return;
+    }
+    const maxSa = Math.max(
+      state.saTotal || 0,
+      ...state.friends.map(f => f.sa || 0)
+    ) || 1;
+    state.friends.forEach(f => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "friend-card";
+      const percent = Math.min(100, Math.round((f.sa / maxSa) * 100));
+      wrapper.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <strong>${f.name}</strong>
+          <span style="font-size:12px;opacity:0.8;">СА: ${f.sa}</span>
+        </div>
+        <div class="progress-outer">
+          <div class="progress-inner" style="width:${percent}%;"></div>
+        </div>
+        <div class="hint" style="margin-top:4px;">${f.comment || ""}</div>
+      `;
+      friendsListDiv.appendChild(wrapper);
+    });
+  }
+
+  // ======= ДАШБОРД (KPI & ГРАФИКИ) =======
+  const kpiSaTotal = document.getElementById("kpiSaTotal");
+  const kpiLevelName = document.getElementById("kpiLevelName");
+  const kpiToNextLevel = document.getElementById("kpiToNextLevel");
+  const kpiStreak = document.getElementById("kpiStreak");
+  const kpiContactsTotal = document.getElementById("kpiContactsTotal");
+  const levelNameLabel = document.getElementById("levelNameLabel");
+  const saTotalLabel = document.getElementById("saTotalLabel");
+  const streakLabel = document.getElementById("streakLabel");
+  const levelProgressBar = document.getElementById("levelProgressBar");
+
+  function renderKpi() {
+    kpiSaTotal.textContent = state.saTotal.toFixed(1);
+    saTotalLabel.textContent = state.saTotal.toFixed(1);
+    const lvlIdx = getCurrentLevelIndex();
+    const levelName = state.levels[lvlIdx].name;
+    kpiLevelName.textContent = levelName;
+    levelNameLabel.textContent = levelName;
+    const info = getNextLevelInfo();
+    kpiToNextLevel.textContent = info.toNext.toFixed(1);
+    kpiStreak.textContent = state.streak;
+    streakLabel.textContent = state.streak;
+    kpiContactsTotal.textContent = state.stats.totalContactsGirls;
+
+    let percent = 100;
+    if (info.to > info.from) {
+      percent = Math.min(100, Math.max(0, (state.saTotal - info.from) * 100 / (info.to - info.from)));
+    }
+    if (levelProgressBar) {
+      levelProgressBar.style.width = percent + "%";
+    }
+  }
+
+  function renderCharts() {
+    const saCanvas = document.getElementById("saChart");
+    const apprCanvas = document.getElementById("approachesChart");
+    if (!saCanvas.getContext) return;
+    const ctxSa = saCanvas.getContext("2d");
+    const ctxAppr = apprCanvas.getContext("2d");
+
+    const entries = Object.values(state.days).sort((a,b)=>a.date.localeCompare(b.date));
+    const maxSa = entries.length ? Math.max(...entries.map(e=>e.saTotalDay || 0)) : 1;
+    const maxAppr = entries.length ? Math.max(...entries.map(e=>(e.apprGirls||0)+(e.apprOthers||0))) : 1;
+
+    ctxSa.clearRect(0,0,saCanvas.width,saCanvas.height);
+    ctxAppr.clearRect(0,0,apprCanvas.width,apprCanvas.height);
+
+    const wSa = saCanvas.width, hSa = saCanvas.height;
+    const wAp = apprCanvas.width, hAp = apprCanvas.height;
+
+    ctxSa.strokeStyle = "#ffffff";
+    ctxSa.beginPath();
+    entries.forEach((e, i) => {
+      const x = (wSa / Math.max(entries.length-1,1)) * i;
+      const y = hSa - (hSa * (e.saTotalDay || 0) / maxSa);
+      if (i === 0) ctxSa.moveTo(x,y); else ctxSa.lineTo(x,y);
+    });
+    ctxSa.stroke();
+
+    const barWidth = entries.length ? (wAp / entries.length) * 0.7 : 0;
+    entries.forEach((e, i) => {
+      const xCenter = (wAp / Math.max(entries.length,1)) * (i + 0.5);
+      const girls = e.apprGirls || 0;
+      const others = e.apprOthers || 0;
+
+      const hg = hAp * girls / maxAppr;
+      const ho = hAp * others / maxAppr;
+
+      ctxAppr.fillStyle = "#ffffff";
+      ctxAppr.fillRect(xCenter - barWidth/2, hAp - hg, barWidth/2 - 2, hg);
+
+      ctxAppr.fillStyle = "#999999";
+      ctxAppr.fillRect(xCenter, hAp - ho, barWidth/2 - 2, ho);
+    });
+  }
+
+  // ======= АВАТАРНЫЙ СЕЛЕКТ =======
+  function renderAvatarLevelSelect() {
+    initAvatarLevelSelect();
+  }
+
+  // ======= ОБЩИЙ РЕНДЕР =======
+  function renderAll() {
+    renderLevelsTable();
+    renderAvatarLevelSelect();
+    renderStrategySettings();
+    renderStrategySelect();
+    renderKpi();
+    renderCharts();
+    renderCardsTable();
+    renderGirlsTable();
+    renderPlacesTable();
+    renderRoutesTable();
+    renderSelfActionsTable();
+    renderDesires();
+    renderFriends();
+    recalcSexRecords();
+    renderRecordsTable();
+    renderBadgesTable();
+    updateAvatar();
+  }
+
+  recalcSexRecords();
+  recalcSaDay();
+  renderAll();
+</script>
+</body>
+</html>
